@@ -1,0 +1,18 @@
+rules_version = '2';
+
+// Cole este conteúdo em: Firebase Console > Firestore Database > Regras.
+//
+// Exige que o navegador esteja autenticado (o app faz login anônimo
+// automaticamente ao carregar). Isso impede que alguém leia ou grave
+// dados diretamente pela API do Firestore sem antes ter carregado o site.
+// Não é uma autenticação de usuário "de verdade" (o login Admin/senha do
+// app é apenas uma trava de tela) — para uma segurança mais forte no
+// futuro, troque o login anônimo por Firebase Authentication com e-mail
+// e senha.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /pcp_kv/{docId} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}
